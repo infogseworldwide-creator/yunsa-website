@@ -53,9 +53,11 @@
     </div>
     <div class="contact-card">
       <h3>Online inquiry</h3>
-      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
-        <input type="hidden" name="form-name" value="contact">
-        <p style="display:none"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
+      <form name="contact" method="POST" action="https://formsubmit.co/Yunsa@yunsagroup.com">
+        <input type="hidden" name="_subject" value="New inquiry from YUNSA website">
+        <input type="hidden" name="_next" value="https://infogseworldwide-creator.github.io/yunsa-website/thank-you.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
         <input type="text" name="name" placeholder="Your name *" required>
         <input type="text" name="company" placeholder="Company">
         <input type="email" name="email" placeholder="Email *" required>
