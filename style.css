@@ -211,3 +211,7 @@ ul.check li::before{content:'✓';position:absolute;left:0;color:var(--green);fo
 .pack-card h3{color:var(--navy);margin-bottom:8px}
 .pack-card p{color:var(--muted);font-size:14.5px}
 @media(max-width:800px){.pack-grid{grid-template-columns:1fr}}
+
+/* clickable app cards */
+a.app-card{display:block;text-decoration:none}
+@media(max-width:900px){.nav ul{gap:14px;overflow-x:auto;max-width:62vw;-webkit-overflow-scrolling:touch}.nav ul a{font-size:13px;white-space:nowrap}}
