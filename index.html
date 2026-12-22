@@ -114,13 +114,20 @@
   <div class="sec-head"><div class="kicker">Applications</div><h2>One Platform, Many Scenarios</h2>
   <p>Hover the hotspots — one full-tab large cylindrical platform powers every scenario below.</p></div>
   <div class="sandtable-wrap"><img src="img/hero-sandtable.jpg" alt="YUNSA battery cell application scenarios">
-    <a class="hotspot" style="left:76%;top:13%" href="applications.html"><span class="dot"></span><span class="tip">Electric Aviation</span></a>
-    <a class="hotspot" style="left:88%;top:52%" href="applications.html"><span class="dot"></span><span class="tip">Home Energy Storage</span></a>
-    <a class="hotspot" style="left:10%;top:48%" href="applications.html"><span class="dot"></span><span class="tip">Power for Robotics</span></a>
-    <a class="hotspot" style="left:33%;top:76%" href="applications.html"><span class="dot"></span><span class="tip">Light Electric Vehicles</span></a>
-    <a class="hotspot" style="left:28%;top:38%" href="about.html"><span class="dot"></span><span class="tip">Cell Manufacturing</span></a>
+    <a class="hotspot" style="left:76%;top:13%" data-app="aviation" href="javascript:void(0)"><span class="dot"></span><span class="tip">Electric Aviation</span></a>
+    <a class="hotspot" style="left:88%;top:52%" data-app="home-ess" href="javascript:void(0)"><span class="dot"></span><span class="tip">Home Energy Storage</span></a>
+    <a class="hotspot" style="left:62%;top:62%" data-app="lev" href="javascript:void(0)"><span class="dot"></span><span class="tip">Light Electric Vehicles</span></a>
+    <a class="hotspot" style="left:28%;top:38%" data-app="robotics" href="javascript:void(0)"><span class="dot"></span><span class="tip">Power for Robotics</span></a>
+    <a class="hotspot" style="left:56%;top:30%" data-app="datacenter" href="javascript:void(0)"><span class="dot"></span><span class="tip">AI Data Center Backup</span></a>
+    <a class="hotspot" style="left:12%;top:28%" data-app="construction" href="javascript:void(0)"><span class="dot"></span><span class="tip">Construction Site Storage</span></a>
+    <a class="hotspot" style="left:42%;top:72%" data-app="hev" href="javascript:void(0)"><span class="dot"></span><span class="tip">HEV &amp; Passenger Vehicles</span></a>
+    <div class="sand-panel" id="sandPanel">
+      <button class="sand-close" onclick="closeSandPanel()" aria-label="Close">&times;</button>
+      <img id="sandImg" src="" alt="">
+      <div class="sand-body"><h3 id="sandTitle"></h3><p id="sandDesc"></p><a href="applications.html" class="sand-link">Learn more &rarr;</a></div>
+    </div>
   </div>
-  <div class="app-grid">
+  <div class="app-grid" style="display:none">
     <a class="app-card" href="applications.html"><img src="img/scene-balcony.jpg" alt="YUNSA balcony energy storage system"><div class="lbl"><h3>Home Energy Storage</h3><p>Balcony &amp; residential ESS for daily cycling</p></div></a>
     <a class="app-card" href="applications.html"><img src="img/scene-twowheeler.jpg" alt="Electric scooter powered by YUNSA cylindrical cells"><div class="lbl"><h3>Light Electric Vehicles</h3><p>E-bikes, e-scooters, golf carts, UTVs</p></div></a>
     <a class="app-card" href="applications.html"><img src="img/app-evtol.jpg" alt="eVTOL electric aviation"><div class="lbl"><h3>Electric Aviation</h3><p>eVTOL &amp; UAV — power where every kilogram counts</p></div></a>
@@ -194,6 +201,35 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('section,.card,.app-card,.news-card,.adv,.faq details').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 </script>
 
+
+<script>
+var SAND_DATA = {
+  "home-ess": {img:"img/scene-balcony.jpg", title:"Home Energy Storage", desc:"Balcony & residential ESS for daily cycling"},
+  "lev": {img:"img/scene-twowheeler.jpg", title:"Light Electric Vehicles", desc:"E-bikes, e-scooters, golf carts, UTVs"},
+  "aviation": {img:"img/app-evtol.jpg", title:"Electric Aviation", desc:"eVTOL & UAV — power where every kilogram counts"},
+  "hev": {img:"img/app-hev.jpg", title:"HEV & Passenger Vehicles", desc:"High power output for demanding drive cycles"},
+  "datacenter": {img:"img/app-cabinet.jpg", title:"AI Data Center Backup", desc:"High-rate BBU / UPS for minute-to-hour ride-through"},
+  "construction": {img:"img/app-construction.jpg", title:"Construction Site Storage", desc:"Rugged, fast-charging LFP for temporary power"},
+  "robotics": {img:"img/app-robot.jpg", title:"Power for Robotics", desc:"LFP cells for humanoid & AMR"}
+};
+function closeSandPanel(){ document.getElementById('sandPanel').classList.remove('open'); }
+document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
+  h.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var d = SAND_DATA[h.getAttribute('data-app')];
+    if(!d) return;
+    document.getElementById('sandImg').src = d.img;
+    document.getElementById('sandImg').alt = d.title;
+    document.getElementById('sandTitle').textContent = d.title;
+    document.getElementById('sandDesc').textContent = d.desc;
+    var panel = document.getElementById('sandPanel');
+    var x = parseFloat(h.style.left);
+    panel.classList.remove('side-left','side-right');
+    panel.classList.add(x > 50 ? 'side-left' : 'side-right');
+    panel.classList.add('open');
+  });
+});
+</script>
 <script>
 (function(){
   var lock=false, animT=650;
