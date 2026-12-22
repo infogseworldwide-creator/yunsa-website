@@ -105,7 +105,7 @@ td.m{font-weight:600;color:var(--navy)}
 .certs span{border:1px solid #d3ddea;padding:10px 22px;border-radius:30px;font-size:14px;color:var(--navy);font-weight:600;background:#fff}
 
 /* news */
-.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.news-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
 .news-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 26px rgba(10,31,68,.08);display:flex}
 .news-card img{width:200px;height:100%;max-height:240px;object-fit:cover;flex-shrink:0}
 .news-card .body{padding:24px}
@@ -251,3 +251,5 @@ a.app-card{display:block;text-decoration:none}
 .sand-link{font-size:13.5px;font-weight:600;color:var(--blue);text-decoration:none}
 .sand-close{position:absolute;top:8px;right:10px;z-index:2;width:28px;height:28px;border:none;border-radius:50%;background:rgba(10,31,68,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer}
 @media(max-width:900px){.sand-panel{width:min(280px,74vw)}.sand-panel.side-left{left:10px}.sand-panel.side-right{right:10px}}
+
+@media(max-width:900px){.news-grid{grid-template-columns:1fr}}
