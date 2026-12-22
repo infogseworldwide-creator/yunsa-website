@@ -234,3 +234,7 @@ a.app-card{display:block;text-decoration:none}
 .zs-num{font-size:34px;font-weight:800;color:#7ee2b8;opacity:.9}
 .zero-arrow{align-self:center;font-size:26px;color:#7ee2b8;opacity:.7}
 @media(max-width:900px){.zero-steps{flex-direction:column}.zero-arrow{transform:rotate(90deg);text-align:center}}
+
+/* sandtable scenario panorama (EVE-style) */
+.sandtable-wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(20,50,100,.16);margin-bottom:44px}
+.sandtable-wrap img{width:100%;display:block}
