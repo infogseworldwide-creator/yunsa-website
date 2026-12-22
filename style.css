@@ -20,7 +20,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,2
 .lang{color:#8fa5c8;font-size:13px}
 
 /* hero */
-.hero{min-height:92vh;display:flex;align-items:center;color:var(--navy);position:relative;overflow:hidden;background:url(img/plant-ningbo.jpg) center 30%/cover no-repeat}
+.hero{min-height:92vh;display:flex;align-items:center;color:var(--navy);position:relative;overflow:hidden;background:url(img/plant-ningbo.jpg) center 78%/cover no-repeat}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 26%,rgba(255,255,255,.45) 46%,rgba(255,255,255,.06) 64%,rgba(255,255,255,0) 80%)}
 .hero::after{content:'';position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:640px;height:640px;background:radial-gradient(circle,rgba(0,200,255,.18),transparent 65%)}
 .hero .wrap{position:relative;z-index:2;display:block;min-height:60vh;padding-top:60px}
