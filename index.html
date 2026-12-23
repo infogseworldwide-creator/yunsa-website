@@ -10,7 +10,7 @@
 <meta property="og:description" content="YUNSA Power develops and manufactures 46-series large cylindrical full-tab lithium-ion battery cells — from 3C fast-charging LFP to 330 Wh/kg high-energy NMC for eVTOL, energy storage and light mobility.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="http://en.yunsaenergy.com/">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -186,7 +186,29 @@
   </div>
 </div></section>
 
-<section class="bg-light"><div class="wrap">
+<section class="bg-light" id="social"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Follow YUNSA</div><h2>See Our Cells in Action</h2></div>
+  <div class="social-grid">
+    <div class="yt-facade" id="ytFacade" role="button" tabindex="0" aria-label="Play YUNSA video">
+      <img src="img/yt-cover.jpg" alt="YUNSA Power — 46 Series Large Cylindrical Cell Manufacturer video">
+      <div class="yt-play"><svg viewBox="0 0 68 48" width="68" height="48"><path fill="#f00" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C54.5 0 34 0 34 0S13.5 0 7.5 1.7a8.5 8.5 0 0 0-6 6A88 88 0 0 0 0 24a88 88 0 0 0 1.5 16.3 8.5 8.5 0 0 0 6 6C13.5 48 34 48 34 48s20.5 0 26.5-1.7a8.5 8.5 0 0 0 6-6A88 88 0 0 0 68 24a88 88 0 0 0-1.5-16.3z"/><path fill="#fff" d="M45 24 27 14v20z"/></svg></div>
+      <div class="yt-caption">YUNSA Power | 46 Series Large Cylindrical Cell Manufacturer</div>
+    </div>
+    <div class="social-side">
+      <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-top:0">Factory floors, production lines and application stories — follow our channels for real footage from Ningbo.</p>
+      <a class="soc-card" href="https://www.youtube.com/@yunsabattery" target="_blank" rel="noopener">
+        <span class="soc-ic" style="background:#ff0000"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15V8.4l6.3 3.3-6.3 3.3z"/></svg></span>
+        <span><strong>YouTube</strong><br><span style="color:var(--muted);font-size:13px">@yunsabattery — factory &amp; product videos</span></span>
+      </a>
+      <a class="soc-card" href="http://en.yunsaenergy.com/" target="_blank" rel="noopener">
+        <span class="soc-ic" style="background:linear-gradient(135deg,#1b5fd9,#25c8ff)"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3a15.6 15.6 0 0 0-1.2-5A8 8 0 0 1 19.9 11zM12 4.1c.8 1.1 1.7 3.2 1.9 6.9h-3.8c.2-3.7 1.1-5.8 1.9-6.9zM8.3 6a15.6 15.6 0 0 0-1.2 5h-3A8 8 0 0 1 8.3 6zM4.1 13h3c.2 1.9.6 3.6 1.2 5A8 8 0 0 1 4.1 13zM12 19.9c-.8-1.1-1.7-3.2-1.9-6.9h3.8c-.2 3.7-1.1 5.8-1.9 6.9zm3.7-1.9c.6-1.4 1-3.1 1.2-5h3a8 8 0 0 1-4.2 5z"/></svg></span>
+        <span><strong>Official Website</strong><br><span style="color:var(--muted);font-size:13px">en.yunsaenergy.com</span></span>
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
   <div class="sec-head"><div class="kicker">FAQ</div><h2>Frequently Asked Questions</h2></div>
   <div class="faq">
     <details open><summary>What is a full-tab (tabless) large cylindrical battery cell?</summary><p>In a full-tab cell, the uncoated foil edge of the electrode is joined to a current-collector disc along its entire length, so current only crosses the width of the electrode instead of travelling metres of foil. This sharply reduces internal resistance, enabling sustainable fast charging and high-power discharge with low temperature rise.</p></details>
@@ -330,5 +352,10 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
   setTimeout(close, 4600);
   sp.addEventListener('click', close);
 })();
+</script>
+<script>
+document.getElementById('ytFacade').addEventListener('click',function(){
+  this.outerHTML='<div class="yt-embed"><iframe src="https://www.youtube.com/embed/rmimmVqXxoM?autoplay=1" title="YUNSA Power video" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>';
+});
 </script>
 </body></html>
