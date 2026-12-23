@@ -362,33 +362,29 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
   <div class="mp-vid" id="mpVid"></div>
 </div>
 <script>
-var mpPlayer=null,mpStarted=false;
-function mpInit(){
-  if(mpStarted)return;mpStarted=true;
-  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady=function(){
-    mpPlayer=new YT.Player('mpVid',{videoId:'rmimmVqXxoM',playerVars:{autoplay:1,mute:1,rel:0,playsinline:1},events:{onReady:function(e){e.target.mute();e.target.playVideo();}}});
-  };
-}
-document.getElementById('mpClose').addEventListener('click',function(){
-  var mp=document.getElementById('miniPlayer');
-  if(mpPlayer&&mpPlayer.stopVideo)mpPlayer.stopVideo();
-  mp.style.display='none';
-});
-document.getElementById('mpMute').addEventListener('click',function(){
-  if(!mpPlayer||!mpPlayer.isMuted)return;
-  var on=document.getElementById('mpIcoOn'),off=document.getElementById('mpIcoOff');
-  if(mpPlayer.isMuted()){mpPlayer.unMute();mpPlayer.setVolume(80);on.style.display='block';off.style.display='none';}
-  else{mpPlayer.mute();on.style.display='none';off.style.display='block';}
-});
-// start playback only after splash closes (or immediately if no splash)
 (function(){
-  var splash=document.querySelector('.splash');
-  if(!splash){mpInit();return;}
+  var muted = true, loaded = false;
+  function mpLoad(){
+    if(loaded) return; loaded = true;
+    document.getElementById('mpVid').innerHTML = '<iframe src="https://www.youtube.com/embed/rmimmVqXxoM?autoplay=1&mute=1&rel=0&playsinline=1" title="YUNSA Power video" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+  }
+  document.getElementById('mpClose').addEventListener('click',function(){
+    document.getElementById('mpVid').innerHTML='';
+    document.getElementById('miniPlayer').style.display='none';
+  });
+  document.getElementById('mpMute').addEventListener('click',function(){
+    var on=document.getElementById('mpIcoOn'),off=document.getElementById('mpIcoOff');
+    muted = !muted;
+    on.style.display = muted?'none':'block';
+    off.style.display = muted?'block':'none';
+    document.getElementById('mpVid').innerHTML = '<iframe src="https://www.youtube.com/embed/rmimmVqXxoM?autoplay=1&mute='+(muted?1:0)+'&rel=0&playsinline=1" title="YUNSA Power video" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+  });
+  var splash=document.getElementById('splash');
+  if(!splash){mpLoad();return;}
   var iv=setInterval(function(){
-    if(splash.classList.contains('splash-out')||getComputedStyle(splash).visibility==='hidden'||!document.body.contains(splash)){clearInterval(iv);mpInit();}
+    if(!document.body.contains(splash)||splash.classList.contains('splash-out')){clearInterval(iv);mpLoad();}
   },400);
-  setTimeout(function(){clearInterval(iv);mpInit();},6000);
+  setTimeout(function(){clearInterval(iv);mpLoad();},6000);
 })();
 </script>
 </body></html>
