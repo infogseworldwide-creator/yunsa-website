@@ -263,7 +263,7 @@ a.app-card{display:block;text-decoration:none}
 .sp-cell{height:100%;display:block;filter:drop-shadow(0 0 44px rgba(37,200,255,.35));animation:cellin .8s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes cellin{from{transform:translateY(46px) scale(.72);opacity:0}to{transform:none;opacity:1}}
 .sp-chargeclip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sp-chargefill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(80,220,255,.5),rgba(22,104,220,.55));mix-blend-mode:screen;animation:chargeup 1.8s ease-out .5s forwards;-webkit-mask-image:url(img/cell-46-en-dark.png);mask-image:url(img/cell-46-en-dark.png);-webkit-mask-mode:luminance;mask-mode:luminance;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:bottom;mask-position:bottom}
+.sp-chargefill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(80,220,255,.5),rgba(22,104,220,.55));mix-blend-mode:screen;animation:chargeup 1.8s ease-out .5s forwards;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent 6%,#000 24%);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent 6%,#000 24%);-webkit-mask-composite:source-in;mask-composite:intersect}
 @keyframes chargeup{to{height:100%}}
 .sp-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;opacity:0;animation:show .5s ease .9s forwards}
 .rr1{width:340px;height:340px;border:2px solid rgba(37,200,255,.5);animation:show .5s ease .9s forwards,spinz 7s linear infinite}
