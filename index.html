@@ -27,8 +27,18 @@
 <body>
 <div class="splash" id="splash">
   <div class="splash-inner">
-    <div class="splash-cell"><div class="splash-charge"></div><div class="splash-cap"></div></div>
-    <div class="splash-ring"></div>
+    <div class="sp-stage">
+      <div class="sp-cellwrap">
+        <img class="sp-cell" src="img/cell-46series-en.png" alt="YUNSA 46-series cell">
+        <div class="sp-chargeclip"><div class="sp-chargefill"></div></div>
+        <div class="sp-ring rr1"></div><div class="sp-ring rr2"></div>
+      </div>
+      <div class="sp-scn ss1"><img src="img/scene-twowheeler.jpg" alt=""><span>Light Mobility</span></div>
+      <div class="sp-scn ss2"><img src="img/app-evtol.jpg" alt=""><span>Aviation</span></div>
+      <div class="sp-scn ss3"><img src="img/app-forklift.jpg" alt=""><span>Industrial</span></div>
+      <div class="sp-scn ss4"><img src="img/scene-balcony.jpg" alt=""><span>Home ESS</span></div>
+      <div class="sp-scn ss5"><img src="img/app-cabinet.jpg" alt=""><span>Backup Power</span></div>
+    </div>
     <div class="splash-brand">YUNSA</div>
     <div class="splash-tag">Powering every mobility scenario, one cell at a time</div>
   </div>
@@ -308,7 +318,7 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
     document.body.style.overflow = '';
     setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 750);
   }
-  setTimeout(close, 2900);
+  setTimeout(close, 3600);
   sp.addEventListener('click', close);
 })();
 </script>
