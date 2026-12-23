@@ -336,5 +336,5 @@ a.app-card{display:block;text-decoration:none}
 .mp-title{flex:1;color:#cfe1f5;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
 .mp-btn{width:24px;height:24px;border:none;border-radius:6px;background:rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .mp-btn:hover{background:rgba(255,255,255,.25)}
-.mp-vid iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+.mp-vid iframe{width:100%!important;height:auto!important;aspect-ratio:16/9;display:block;border:0}
 @media(max-width:700px){.mini-player{width:180px;right:10px;bottom:10px}}
