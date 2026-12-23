@@ -258,7 +258,7 @@ a.app-card{display:block;text-decoration:none}
 .splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(1200px 700px at 50% 40%,#0d2f5c,#061a38 70%);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .7s ease,visibility .7s}
 .splash-out{opacity:0;visibility:hidden}
 .splash-inner{text-align:center;position:relative;width:100%}
-.sp-stage{position:relative;width:min(860px,94vw);height:min(56vh,540px);margin:0 auto}
+.sp-stage{position:relative;width:min(1180px,96vw);height:min(64vh,620px);margin:0 auto}
 .sp-cellwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;aspect-ratio:724/1811}
 .sp-cell{height:100%;display:block;filter:drop-shadow(0 0 44px rgba(37,200,255,.35));animation:cellin .8s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes cellin{from{transform:translateY(46px) scale(.72);opacity:0}to{transform:none;opacity:1}}
@@ -271,17 +271,17 @@ a.app-card{display:block;text-decoration:none}
 @keyframes spinz{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes spinzr{to{transform:translate(-50%,-50%) rotate(-360deg)}}
 @keyframes show{to{opacity:1}}
-.sp-scn{position:absolute;width:84px;text-align:center;opacity:0;animation:pop .55s cubic-bezier(.2,.7,.3,1) forwards}
-.sp-scn img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,200,255,.65);box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.sp-scn span{display:block;font-size:10px;color:#bcd3ee;margin-top:3px}
+.sp-scn{position:absolute;width:120px;text-align:center;opacity:0;animation:pop .55s cubic-bezier(.2,.7,.3,1) forwards}
+.sp-scn img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,200,255,.65);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.sp-scn span{display:block;font-size:12.5px;color:#d5e5f7;margin-top:5px}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.35)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .splash-brand{margin-top:6px;font-size:44px;font-weight:800;letter-spacing:.22em;color:#fff;opacity:0;animation:fadeup .7s ease 2.5s forwards}
 .splash-tag{margin-top:10px;font-size:14px;letter-spacing:.04em;color:#8fb8e8;opacity:0;animation:fadeup .7s ease 2.75s forwards}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:900px){
-.sp-stage{height:min(48vh,420px)}
+.sp-stage{height:min(52vh,460px)}
 .rr1{width:260px;height:260px}.rr2{width:320px;height:320px}
-.sp-scn{gap:5px}.sp-scn img{width:34px;height:34px}.sp-scn span{font-size:8.5px}.ss11,.ss12,.ss13,.splash-brand{font-size:32px}.splash-tag{font-size:12px;padding:0 30px}
+.sp-scn{width:64px}.sp-scn img{width:40px;height:40px}.sp-scn span{font-size:9px}.ss11,.ss12,.ss13,.splash-brand{font-size:32px}.splash-tag{font-size:12px;padding:0 30px}
 }
 
 
@@ -290,17 +290,18 @@ a.app-card{display:block;text-decoration:none}
 
 
 
-.ss1{left:72.3%;top:11.0%;animation-delay:1.60s}
-.ss2{left:82.8%;top:21.3%;animation-delay:1.68s}
-.ss3{left:89.6%;top:34.8%;animation-delay:1.76s}
-.ss4{left:92.0%;top:50.0%;animation-delay:1.84s}
-.ss5{left:89.6%;top:65.2%;animation-delay:1.92s}
-.ss6{left:82.8%;top:78.7%;animation-delay:2.00s}
-.ss7{left:72.3%;top:89.0%;animation-delay:2.08s}
-.ss8{left:27.7%;top:89.0%;animation-delay:2.16s}
-.ss9{left:17.2%;top:78.7%;animation-delay:2.24s}
-.ss10{left:10.4%;top:65.2%;animation-delay:2.32s}
-.ss11{left:8.0%;top:50.0%;animation-delay:2.40s}
-.ss12{left:10.4%;top:34.8%;animation-delay:2.48s}
-.ss13{left:17.2%;top:21.3%;animation-delay:2.56s}
-.ss14{left:27.7%;top:11.0%;animation-delay:2.64s}
+
+.ss1{left:73.3%;top:11.0%;animation-delay:1.60s}
+.ss2{left:84.4%;top:21.3%;animation-delay:1.68s}
+.ss3{left:91.5%;top:34.8%;animation-delay:1.76s}
+.ss4{left:94.0%;top:50.0%;animation-delay:1.84s}
+.ss5{left:91.5%;top:65.2%;animation-delay:1.92s}
+.ss6{left:84.4%;top:78.7%;animation-delay:2.00s}
+.ss7{left:73.3%;top:89.0%;animation-delay:2.08s}
+.ss8{left:26.7%;top:89.0%;animation-delay:2.16s}
+.ss9{left:15.6%;top:78.7%;animation-delay:2.24s}
+.ss10{left:8.5%;top:65.2%;animation-delay:2.32s}
+.ss11{left:6.0%;top:50.0%;animation-delay:2.40s}
+.ss12{left:8.5%;top:34.8%;animation-delay:2.48s}
+.ss13{left:15.6%;top:21.3%;animation-delay:2.56s}
+.ss14{left:26.7%;top:11.0%;animation-delay:2.64s}
