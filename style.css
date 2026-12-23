@@ -329,3 +329,12 @@ a.app-card{display:block;text-decoration:none}
 .soc-card:hover{box-shadow:0 10px 28px rgba(20,50,100,.14);transform:translateY(-2px)}
 .soc-ic{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
 @media(max-width:900px){.social-grid{grid-template-columns:1fr}}
+
+/* floating mini video player */
+.mini-player{position:fixed;right:18px;bottom:18px;width:280px;z-index:900;border-radius:12px;overflow:hidden;box-shadow:0 14px 44px rgba(0,20,60,.4);background:#0a1f3d}
+.mp-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0a1f3d}
+.mp-title{flex:1;color:#cfe1f5;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+.mp-btn{width:24px;height:24px;border:none;border-radius:6px;background:rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mp-btn:hover{background:rgba(255,255,255,.25)}
+.mp-vid iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+@media(max-width:700px){.mini-player{width:180px;right:10px;bottom:10px}}

@@ -10,7 +10,7 @@
 <meta property="og:description" content="YUNSA Power develops and manufactures 46-series large cylindrical full-tab lithium-ion battery cells — from 3C fast-charging LFP to 330 Wh/kg high-energy NMC for eVTOL, energy storage and light mobility.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="http://en.yunsaenergy.com/">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -189,12 +189,7 @@
 <section class="bg-light" id="social"><div class="wrap">
   <div class="sec-head"><div class="kicker">Follow YUNSA</div><h2>See Our Cells in Action</h2></div>
   <div class="social-grid">
-    <div class="yt-facade" id="ytFacade" role="button" tabindex="0" aria-label="Play YUNSA video">
-      <img src="img/yt-cover.jpg" alt="YUNSA Power — 46 Series Large Cylindrical Cell Manufacturer video">
-      <div class="yt-play"><svg viewBox="0 0 68 48" width="68" height="48"><path fill="#f00" d="M66.5 7.7a8.5 8.5 0 0 0-6-6C54.5 0 34 0 34 0S13.5 0 7.5 1.7a8.5 8.5 0 0 0-6 6A88 88 0 0 0 0 24a88 88 0 0 0 1.5 16.3 8.5 8.5 0 0 0 6 6C13.5 48 34 48 34 48s20.5 0 26.5-1.7a8.5 8.5 0 0 0 6-6A88 88 0 0 0 68 24a88 88 0 0 0-1.5-16.3z"/><path fill="#fff" d="M45 24 27 14v20z"/></svg></div>
-      <div class="yt-caption">YUNSA Power | 46 Series Large Cylindrical Cell Manufacturer</div>
-    </div>
-    <div class="social-side">
+    <div class="social-side" style="grid-column:1/-1;max-width:560px;margin:0 auto;width:100%">
       <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-top:0">Factory floors, production lines and application stories — follow our channels for real footage from Ningbo.</p>
       <a class="soc-card" href="https://www.youtube.com/@yunsabattery" target="_blank" rel="noopener">
         <span class="soc-ic" style="background:#ff0000"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15V8.4l6.3 3.3-6.3 3.3z"/></svg></span>
@@ -353,9 +348,47 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
   sp.addEventListener('click', close);
 })();
 </script>
+<div class="mini-player" id="miniPlayer">
+  <div class="mp-bar">
+    <span class="mp-title">YUNSA Power</span>
+    <button class="mp-btn" id="mpMute" aria-label="Unmute" title="Unmute">
+      <svg id="mpIcoOff" viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3 2.5-2.5-1.4-1.4-2.5 2.5-2.5-2.5-1.4 1.4L13.7 12l-2.5 2.5 1.4 1.4 2.5-2.5 2.5 2.5 1.4-1.4-2.5-2.5z"/></svg>
+      <svg id="mpIcoOn" viewBox="0 0 24 24" width="15" height="15" fill="#fff" style="display:none"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    </button>
+    <button class="mp-btn" id="mpClose" aria-label="Close video" title="Close">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 5.7 18.3 4.3 16.9 10.6 12 4.3 5.7 5.7 4.3l6.3 6.3 6.3-6.3z" transform="translate(1.4 -0.6) scale(0.9)"/></svg>
+    </button>
+  </div>
+  <div class="mp-vid" id="mpVid"></div>
+</div>
 <script>
-document.getElementById('ytFacade').addEventListener('click',function(){
-  this.outerHTML='<div class="yt-embed"><iframe src="https://www.youtube.com/embed/rmimmVqXxoM?autoplay=1" title="YUNSA Power video" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>';
+var mpPlayer=null,mpStarted=false;
+function mpInit(){
+  if(mpStarted)return;mpStarted=true;
+  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    mpPlayer=new YT.Player('mpVid',{videoId:'rmimmVqXxoM',playerVars:{autoplay:1,mute:1,rel:0,playsinline:1},events:{onReady:function(e){e.target.mute();e.target.playVideo();}}});
+  };
+}
+document.getElementById('mpClose').addEventListener('click',function(){
+  var mp=document.getElementById('miniPlayer');
+  if(mpPlayer&&mpPlayer.stopVideo)mpPlayer.stopVideo();
+  mp.style.display='none';
 });
+document.getElementById('mpMute').addEventListener('click',function(){
+  if(!mpPlayer||!mpPlayer.isMuted)return;
+  var on=document.getElementById('mpIcoOn'),off=document.getElementById('mpIcoOff');
+  if(mpPlayer.isMuted()){mpPlayer.unMute();mpPlayer.setVolume(80);on.style.display='block';off.style.display='none';}
+  else{mpPlayer.mute();on.style.display='none';off.style.display='block';}
+});
+// start playback only after splash closes (or immediately if no splash)
+(function(){
+  var splash=document.querySelector('.splash');
+  if(!splash){mpInit();return;}
+  var iv=setInterval(function(){
+    if(splash.classList.contains('splash-out')||getComputedStyle(splash).visibility==='hidden'||!document.body.contains(splash)){clearInterval(iv);mpInit();}
+  },400);
+  setTimeout(function(){clearInterval(iv);mpInit();},6000);
+})();
 </script>
 </body></html>
