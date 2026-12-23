@@ -281,22 +281,22 @@ a.app-card{display:block;text-decoration:none}
 @media(max-width:900px){
 .sp-stage{height:min(48vh,420px)}
 .rr1{width:260px;height:260px}.rr2{width:320px;height:320px}
-.sp-scn{width:70px}.sp-scn img{width:40px;height:40px}.sp-scn span{font-size:9px}.ss11,.ss12,.ss13,.ss14{display:none}
-.splash-brand{font-size:32px}.splash-tag{font-size:12px;padding:0 30px}
+.sp-scn{width:70px}.sp-scn img{width:40px;height:40px}.sp-scn span{font-size:9px}.ss11,.ss12,.ss13,.splash-brand{font-size:32px}.splash-tag{font-size:12px;padding:0 30px}
 }
 
 
-.ss1{left:1.5%;top:1.0%;animation-delay:1.65s}
-.ss2{right:1.5%;top:1.0%;animation-delay:1.74s}
-.ss3{left:1.5%;top:15.5%;animation-delay:1.83s}
-.ss4{right:1.5%;top:15.5%;animation-delay:1.92s}
-.ss5{left:1.5%;top:30.0%;animation-delay:2.01s}
-.ss6{right:1.5%;top:30.0%;animation-delay:2.10s}
-.ss7{left:1.5%;top:44.5%;animation-delay:2.19s}
-.ss8{right:1.5%;top:44.5%;animation-delay:2.28s}
-.ss9{left:1.5%;top:59.0%;animation-delay:2.37s}
-.ss10{right:1.5%;top:59.0%;animation-delay:2.46s}
-.ss11{left:1.5%;top:73.5%;animation-delay:2.55s}
-.ss12{right:1.5%;top:73.5%;animation-delay:2.64s}
-.ss13{left:1.5%;top:88.0%;animation-delay:2.73s}
-.ss14{right:1.5%;top:88.0%;animation-delay:2.82s}
+
+.ss1{left:50.0%;top:3.0%;transform:translate(-50%,-50%);animation-delay:1.60s}
+.ss2{left:70.0%;top:7.7%;transform:translate(-50%,-50%);animation-delay:1.69s}
+.ss3{left:86.0%;top:20.7%;transform:translate(-50%,-50%);animation-delay:1.78s}
+.ss4{left:94.8%;top:39.5%;transform:translate(-50%,-50%);animation-delay:1.87s}
+.ss5{left:94.8%;top:60.5%;transform:translate(-50%,-50%);animation-delay:1.96s}
+.ss6{left:86.0%;top:79.3%;transform:translate(-50%,-50%);animation-delay:2.05s}
+.ss7{left:70.0%;top:92.3%;transform:translate(-50%,-50%);animation-delay:2.14s}
+.ss8{left:50.0%;top:97.0%;transform:translate(-50%,-50%);animation-delay:2.23s}
+.ss9{left:30.0%;top:92.3%;transform:translate(-50%,-50%);animation-delay:2.32s}
+.ss10{left:14.0%;top:79.3%;transform:translate(-50%,-50%);animation-delay:2.41s}
+.ss11{left:5.2%;top:60.5%;transform:translate(-50%,-50%);animation-delay:2.50s}
+.ss12{left:5.2%;top:39.5%;transform:translate(-50%,-50%);animation-delay:2.59s}
+.ss13{left:14.0%;top:20.7%;transform:translate(-50%,-50%);animation-delay:2.68s}
+.ss14{left:30.0%;top:7.7%;transform:translate(-50%,-50%);animation-delay:2.77s}
