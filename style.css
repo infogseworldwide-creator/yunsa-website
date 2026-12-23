@@ -253,3 +253,19 @@ a.app-card{display:block;text-decoration:none}
 @media(max-width:900px){.sand-panel{width:min(280px,74vw)}.sand-panel.side-left{left:10px}.sand-panel.side-right{right:10px}}
 
 @media(max-width:900px){.news-grid{grid-template-columns:1fr}}
+
+/* splash opening animation */
+.splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(1200px 700px at 50% 38%,#0d2f5c,#061a38 70%);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+.splash-out{opacity:0;visibility:hidden}
+.splash-inner{text-align:center;position:relative}
+.splash-cell{width:74px;height:150px;margin:0 auto;position:relative;border-radius:12px;background:linear-gradient(135deg,#8ea9c9,#e8f1fa 45%,#7d9cbd);box-shadow:0 0 60px rgba(0,180,255,.35),inset 0 0 0 2px rgba(255,255,255,.25);overflow:hidden;animation:cellfloat 2.8s ease-in-out}
+.splash-cap{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:30px;height:12px;border-radius:5px;background:linear-gradient(180deg,#dfe9f3,#9db4cc)}
+.splash-charge{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#25c8ff,#1668dc);animation:chargeup 1.9s ease-out .35s forwards}
+@keyframes chargeup{to{height:100%}}
+@keyframes cellfloat{0%{transform:translateY(26px);opacity:0}18%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+.splash-ring{position:absolute;left:50%;top:88px;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(37,200,255,.55);animation:ringpulse 1.9s ease-out .5s forwards;opacity:0}
+@keyframes ringpulse{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}35%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.splash-brand{margin-top:34px;font-size:44px;font-weight:800;letter-spacing:.22em;color:#fff;opacity:0;animation:fadeup .7s ease 1.55s forwards}
+.splash-tag{margin-top:10px;font-size:14px;letter-spacing:.04em;color:#8fb8e8;opacity:0;animation:fadeup .7s ease 1.85s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.splash-brand{font-size:34px}.splash-tag{font-size:12px;padding:0 30px}}

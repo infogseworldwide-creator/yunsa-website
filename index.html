@@ -25,6 +25,14 @@
 </script>
 </head>
 <body>
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-cell"><div class="splash-charge"></div><div class="splash-cap"></div></div>
+    <div class="splash-ring"></div>
+    <div class="splash-brand">YUNSA</div>
+    <div class="splash-tag">Powering every mobility scenario, one cell at a time</div>
+  </div>
+</div>
 <header><div class="wrap nav">
   <a href="index.html"><img class="logo" src="img/logo-blue.png" alt="YUNSA Power"></a>
   <ul>
@@ -285,4 +293,23 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
 })();
 </script>
 
+
+<script>
+(function(){
+  var sp = document.getElementById('splash');
+  if(!sp) return;
+  if(sessionStorage.getItem('yunsa_splash_seen')){ sp.parentNode.removeChild(sp); return; }
+  document.body.style.overflow = 'hidden';
+  var done = false;
+  function close(){
+    if(done) return; done = true;
+    sessionStorage.setItem('yunsa_splash_seen','1');
+    sp.classList.add('splash-out');
+    document.body.style.overflow = '';
+    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 750);
+  }
+  setTimeout(close, 2900);
+  sp.addEventListener('click', close);
+})();
+</script>
 </body></html>
