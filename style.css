@@ -279,7 +279,7 @@ a.app-card{display:block;text-decoration:none}
 .ss2{right:2%;top:6%;animation-delay:1.85s}
 .ss3{left:0;top:58%;animation-delay:2s}
 .ss4{right:0;top:58%;animation-delay:2.15s}
-.ss5{left:50%;top:97%;transform:translateX(-50%);animation-delay:2.3s}
+.ss5{left:16%;top:88%;animation-delay:2.3s}
 .splash-brand{margin-top:6px;font-size:44px;font-weight:800;letter-spacing:.22em;color:#fff;opacity:0;animation:fadeup .7s ease 2.5s forwards}
 .splash-tag{margin-top:10px;font-size:14px;letter-spacing:.04em;color:#8fb8e8;opacity:0;animation:fadeup .7s ease 2.75s forwards}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
