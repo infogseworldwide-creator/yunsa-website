@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo C — Cell Teardown Splash</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(1100px 650px at 50% 42%,#103a6e,#061a38 72%);overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;height:100vh}
+.center{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
+.cellwrap{position:relative;width:120px;margin:0 auto}
+.cellwrap img{width:120px;filter:drop-shadow(0 0 34px rgba(37,200,255,.45));animation:cellin .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cellin{from{transform:translateY(40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(37,200,255,.5);opacity:0}
+.r1{width:170px;height:170px;animation:spin 5s linear infinite,show .5s ease .8s forwards}
+.r2{width:215px;height:215px;border-style:dashed;border-color:rgba(37,200,255,.3);animation:spinrev 8s linear infinite,show .5s ease 1s forwards}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinrev{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@keyframes show{to{opacity:1}}
+.orbits{position:absolute;left:50%;top:50%;width:0;height:0}
+.scn{position:absolute;width:86px;text-align:center;opacity:0;animation:pop .6s cubic-bezier(.2,.7,.3,1) forwards}
+.scn img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,200,255,.65);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.scn span{display:block;font-size:11px;color:#bcd3ee;margin-top:5px;letter-spacing:.03em}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.s1{animation-delay:1.2s}.s2{animation-delay:1.35s}.s3{animation-delay:1.5s}.s4{animation-delay:1.65s}.s5{animation-delay:1.8s}
+.brand{position:fixed;left:0;right:0;top:66%;text-align:center;opacity:0;animation:fadeup .8s ease 2s forwards}
+.brand .logo{font-size:40px;font-weight:800;letter-spacing:.22em;color:#fff}
+.brand .tag{font-size:13.5px;color:#8fb8e8;margin-top:8px}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.skip{position:fixed;left:40px;bottom:36px;color:#6d92c4;font-size:12.5px}
+@media(max-width:900px){.scn img{width:48px;height:48px}.scn{width:66px}}
+</style></head><body>
+<div class="center">
+  <div class="cellwrap">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <img src="img/cell-4695.png" alt="YUNSA cell">
+    <div class="orbits">
+      <div class="scn s1" style="left:-230px;top:-150px"><img src="img/scene-twowheeler.jpg" alt=""><span>Light Mobility</span></div>
+      <div class="scn s2" style="left:150px;top:-150px"><img src="img/app-evtol.jpg" alt=""><span>Aviation</span></div>
+      <div class="scn s3" style="left:-260px;top:30px"><img src="img/app-forklift.jpg" alt=""><span>Industrial</span></div>
+      <div class="scn s4" style="left:180px;top:30px"><img src="img/scene-balcony.jpg" alt=""><span>Home ESS</span></div>
+      <div class="scn s5" style="left:-42px;top:-215px"><img src="img/app-cabinet.jpg" alt=""><span>Backup Power</span></div>
+    </div>
+  </div>
+</div>
+<div class="brand"><div class="logo">YUNSA</div><div class="tag">Powering every mobility scenario, one cell at a time</div></div>
+<div class="skip">Demo C — 电芯透视·场景环绕式 · click anywhere to enter site</div>
+<script>document.body.addEventListener('click',function(){location.href='index.html'})</script>
+</body></html>
