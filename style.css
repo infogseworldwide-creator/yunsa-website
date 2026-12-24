@@ -124,6 +124,10 @@ td.m{font-weight:600;color:var(--navy)}
 .app-card .lbl{position:absolute;inset:auto 0 0 0;padding:18px 20px;background:linear-gradient(transparent,rgba(8,20,45,.88));color:#fff}
 .app-card .lbl h3{font-size:18px}
 .app-card .lbl p{font-size:13px;color:#c3d2ea}
+.app-grid-paired .app-card{display:flex;flex-direction:column;height:auto;background:var(--navy)}
+.app-grid-paired .app-card img{display:block;aspect-ratio:3 / 2;height:auto;object-fit:contain;background:var(--bg)}
+.app-grid-paired .app-card:hover img{transform:none}
+.app-grid-paired .app-card .lbl{position:static;background:none}
 
 /* tech */
 .tech{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
