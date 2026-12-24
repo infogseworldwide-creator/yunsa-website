@@ -10,7 +10,7 @@
 <meta property="og:description" content="YUNSA Power develops and manufactures 46-series large cylindrical full-tab lithium-ion battery cells — from 3C fast-charging LFP to 330 Wh/kg high-energy NMC for eVTOL, energy storage and light mobility.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="http://en.yunsaenergy.com/">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,7 +66,11 @@
   splash.showModal();
   document.body.classList.add('splash-playing');
   var closing=false;
-  var timer=setTimeout(dismiss,2350);
+  var action=splash.querySelector('.splash-skip');
+  var playback=setTimeout(function(){
+    action.textContent='Enter Website →';
+    splash.classList.add('splash-complete');
+  },2350);
 
   function finish(){
     if(!splash.isConnected) return;
@@ -79,7 +83,7 @@
   function dismiss(){
     if(closing) return;
     closing=true;
-    clearTimeout(timer);
+    clearTimeout(playback);
     try { sessionStorage.setItem('yunsa_splash_seen','1'); } catch(error) {}
     splash.addEventListener('transitionend',function(event){
       if(event.target === splash && event.propertyName === 'opacity') finish();
@@ -90,7 +94,7 @@
 
   splash.addEventListener('click',dismiss);
   splash.addEventListener('keydown',function(event){
-    if(event.key !== 'Escape') return;
+    if(event.key !== 'Escape' && event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
     dismiss();
   });

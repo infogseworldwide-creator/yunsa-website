@@ -294,8 +294,10 @@ a.app-card{display:block;text-decoration:none}
 .splash::backdrop{background:transparent}
 .splash-out{opacity:0}
 .splash-playing{overflow:hidden}
-.splash-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border:1px solid #8fb8e8;border-radius:8px;background:#102c4f;color:#fff;font:inherit;cursor:pointer}
+.splash-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border:1px solid #8fb8e8;border-radius:8px;background:#102c4f;color:#fff;font:inherit;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
 .splash-skip:hover{background:#1c4774}
+.splash-complete .splash-skip{border-color:#9de8ff;background:#9de8ff;color:#061a38;font-weight:700;box-shadow:0 0 18px rgba(37,200,255,.28)}
+.splash-complete .splash-skip:hover{background:#c9f4ff}
 .splash-skip:focus-visible{outline:2px solid #9de8ff;outline-offset:3px}
 .splash-inner{text-align:center;position:relative;width:100%}
 .sp-stage{position:relative;width:min(1180px,96vw);height:min(64vh,620px);margin:0 auto}
@@ -306,6 +308,7 @@ a.app-card{display:block;text-decoration:none}
 .sp-chargefill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(80,220,255,.5),rgba(22,104,220,.55));mix-blend-mode:screen;animation:chargeup 1s ease-out .3s forwards;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent 6%,#000 24%);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent 6%,#000 24%);-webkit-mask-composite:source-in;mask-composite:intersect}
 @keyframes chargeup{to{height:100%}}
 .sp-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;opacity:0;animation:show .35s ease .45s forwards}
+.splash-complete .sp-ring{animation-play-state:paused}
 .rr1{width:340px;height:340px;border:2px solid rgba(37,200,255,.5);animation:show .35s ease .45s forwards,spinz 7s linear infinite}
 .rr2{width:430px;height:430px;border:2px dashed rgba(37,200,255,.28);animation:show .35s ease .58s forwards,spinzr 10s linear infinite}
 @keyframes spinz{to{transform:translate(-50%,-50%) rotate(360deg)}}
