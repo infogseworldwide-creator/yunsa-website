@@ -10,7 +10,7 @@
 <meta property="og:description" content="YUNSA Power develops and manufactures 46-series large cylindrical full-tab lithium-ion battery cells — from 3C fast-charging LFP to 330 Wh/kg high-energy NMC for eVTOL, energy storage and light mobility.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="http://en.yunsaenergy.com/">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,33 +25,67 @@
 </script>
 </head>
 <body>
-<div class="splash" id="splash">
+<dialog class="splash" id="splash" aria-label="YUNSA Power introduction">
   <div class="splash-inner">
-    <div class="sp-stage">
-      <div class="sp-cellwrap">
-        <img loading="lazy" class="sp-cell" src="img/cell-46cut-en.webp" alt="YUNSA 46-series cell">
-        <div class="sp-chargeclip"><div class="sp-chargefill"></div></div>
-        <div class="sp-ring rr1"></div><div class="sp-ring rr2"></div>
-      </div>
-            <div class="sp-scn ss1"><img loading="lazy" src="img/scene-twowheeler.jpg" alt=""><span>Light EV</span></div>
-      <div class="sp-scn ss2"><img loading="lazy" src="img/app-emotorcycle.jpg" alt=""><span>E-Motorcycle</span></div>
-      <div class="sp-scn ss3"><img loading="lazy" src="img/app-golfcart.jpg" alt=""><span>Utility Vehicles</span></div>
-      <div class="sp-scn ss4"><img loading="lazy" src="img/app-hev.jpg" alt=""><span>HEV</span></div>
-      <div class="sp-scn ss5"><img loading="lazy" src="img/app-forklift.jpg" alt=""><span>Industrial</span></div>
-      <div class="sp-scn ss6"><img loading="lazy" src="img/app-floorclean.jpg" alt=""><span>Floor Cleaning</span></div>
-      <div class="sp-scn ss7"><img loading="lazy" src="img/app-awp.jpg" alt=""><span>Aerial Work</span></div>
-      <div class="sp-scn ss8"><img loading="lazy" src="img/app-robot.jpg" alt=""><span>Robotics</span></div>
-      <div class="sp-scn ss9"><img loading="lazy" src="img/app-evtol.jpg" alt=""><span>Aviation</span></div>
-      <div class="sp-scn ss10"><img loading="lazy" src="img/app-uav.jpg" alt=""><span>Industrial UAV</span></div>
-      <div class="sp-scn ss11"><img loading="lazy" src="img/app-cabinet.jpg" alt=""><span>Backup Power</span></div>
-      <div class="sp-scn ss12"><img loading="lazy" src="img/app-construction.jpg" alt=""><span>Construction ESS</span></div>
-      <div class="sp-scn ss13"><img loading="lazy" src="img/scene-balcony.jpg" alt=""><span>Home ESS</span></div>
-      <div class="sp-scn ss14"><img loading="lazy" src="img/app-portable.jpg" alt=""><span>Portable Power</span></div>
+    <div class="sp-cellwrap">
+      <img class="sp-cell" src="img/cell-46cut-en.webp" width="460" height="1150" alt="YUNSA 46-series cell">
+      <div class="sp-charge" aria-hidden="true"></div>
     </div>
-    <div class="splash-brand">YUNSA</div>
-    <div class="splash-tag">Powering every mobility scenario, one cell at a time</div>
+    <div class="sp-wordmark">
+      <div class="splash-brand">YUNSA POWER</div>
+      <div class="splash-tag">46 Series Large Cylindrical Full-Tab Cells</div>
+    </div>
   </div>
-</div>
+  <button class="splash-skip" type="button" autofocus>Skip →</button>
+</dialog>
+<script>
+(function(){
+  var splash = document.getElementById('splash');
+  var seen = false;
+  try { seen = sessionStorage.getItem('yunsa_splash_seen') === '1'; } catch (error) {}
+  if(seen || matchMedia('(prefers-reduced-motion: reduce)').matches || !splash.showModal){
+    splash.remove();
+    return;
+  }
+
+  splash.showModal();
+  document.body.classList.add('splash-playing');
+  var timer = setTimeout(dismiss, 1500);
+  var closing = false;
+
+  function finish(){
+    if(!splash.isConnected) return;
+    if(splash.open) splash.close();
+    splash.remove();
+    document.body.classList.remove('splash-playing');
+    document.dispatchEvent(new Event('splashend'));
+  }
+
+  function dismiss(){
+    if(closing) return;
+    closing = true;
+    clearTimeout(timer);
+    try { sessionStorage.setItem('yunsa_splash_seen', '1'); } catch (error) {}
+    splash.addEventListener('transitionend', function(event){
+      if(event.target === splash && event.propertyName === 'transform') finish();
+    });
+    splash.classList.add('splash-out');
+    setTimeout(finish, 500);
+  }
+
+  splash.addEventListener('click', dismiss);
+  splash.addEventListener('keydown', function(event){
+    if(event.key !== 'Escape') return;
+    event.preventDefault();
+    dismiss();
+  });
+  splash.addEventListener('cancel', function(event){
+    event.preventDefault();
+    dismiss();
+  });
+  splash.addEventListener('close', finish);
+})();
+</script>
 <header><div class="wrap nav">
   <a href="index.html"><img loading="lazy" class="logo" src="img/logo-blue.png" alt="YUNSA Power"></a>
   <ul>
@@ -337,24 +371,6 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
 </script>
 
 
-<script>
-(function(){
-  var sp = document.getElementById('splash');
-  if(!sp) return;
-  if(sessionStorage.getItem('yunsa_splash_seen')){ sp.parentNode.removeChild(sp); return; }
-  document.body.style.overflow = 'hidden';
-  var done = false;
-  function close(){
-    if(done) return; done = true;
-    sessionStorage.setItem('yunsa_splash_seen','1');
-    sp.classList.add('splash-out');
-    document.body.style.overflow = '';
-    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 750);
-  }
-  setTimeout(close, 4600);
-  sp.addEventListener('click', close);
-})();
-</script>
 <div class="mini-player" id="miniPlayer">
   <div class="mp-bar">
     <span class="mp-title">YUNSA Power</span>
@@ -388,12 +404,8 @@ document.querySelectorAll('.hotspot[data-app]').forEach(function(h){
     off.style.display = muted?'block':'none';
     document.getElementById('mpVid').innerHTML = '<iframe src="https://www.youtube.com/embed/rmimmVqXxoM?autoplay=1&mute='+(muted?1:0)+'&rel=0&playsinline=1" title="YUNSA Power video" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
   });
-  var splash=document.getElementById('splash');
-  if(!splash){mpLoad();return;}
-  var iv=setInterval(function(){
-    if(!document.body.contains(splash)||splash.classList.contains('splash-out')){clearInterval(iv);mpLoad();}
-  },400);
-  setTimeout(function(){clearInterval(iv);mpLoad();},6000);
+  if(document.getElementById('splash')) document.addEventListener('splashend', mpLoad, {once:true});
+  else mpLoad();
 })();
 </script>
 </body></html>
