@@ -43,17 +43,26 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,2
 .stats .num{font-size:40px;font-weight:700;color:var(--blue)}
 .stats .lbl{color:var(--muted);font-size:14px;margin-top:6px}
 
-.tech-comparison-head{margin:clamp(36px,6vw,64px) 0 24px}
-.tech-comparison-head h3{color:var(--navy);font-size:clamp(24px,3vw,32px)}
-.tab-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.tab-card{padding:clamp(16px,3vw,28px);border:1px solid #d8e4f3;border-radius:14px;background:#fff}
+.home-technology{padding:48px 0}
+.home-technology .sec-head{margin-bottom:32px}
+.home-tech-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,3vw,44px);align-items:start}
+.home-tech-intro{padding:20px;border:1px solid #d8e4f3;border-radius:14px}
+.home-tech-intro img{display:block;width:100%;height:240px;object-fit:contain;margin-bottom:16px;border-radius:8px;background:#f6f8fb}
+.home-tech-intro h3,.tech-comparison-head h3{color:var(--navy);font-size:22px;line-height:1.25}
+.home-tech-intro p,.tech-comparison-head p{margin-top:8px;color:var(--muted);font-size:14px}
+.home-tech-intro ul{padding-left:18px;margin-top:12px;color:var(--text);font-size:14px}
+.home-tech-intro li + li{margin-top:4px}
+.tech-comparison-head{margin-bottom:16px}
+.tab-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tab-card{padding:16px;border:1px solid #d8e4f3;border-radius:14px;background:#fff;font-size:14px}
 .tab-card-full{border-color:#8db8ee;background:#f4f9ff}
-.tab-card h4{color:var(--navy);font-size:20px}
-.tab-card svg{display:block;width:100%;height:auto;margin-top:12px}
-.tab-card dt{padding-top:12px;margin-top:12px;border-top:1px solid #d8e4f3;color:var(--navy);font-weight:700}
+.tab-card h4{color:var(--navy);font-size:17px}
+.tab-card svg{display:block;width:100%;height:auto;margin-top:8px}
+.tab-card dt{padding-top:8px;margin-top:8px;border-top:1px solid #d8e4f3;color:var(--navy);font-weight:700}
 .tab-card dd{color:var(--muted)}
 .tab-note{margin-top:16px;color:var(--muted);font-size:13px}
-@media(max-width:680px){.tab-compare{grid-template-columns:1fr}}
+@media(max-width:960px){.home-tech-layout{grid-template-columns:1fr;gap:32px}}
+@media(max-width:560px){.tab-compare{grid-template-columns:1fr}}
 
 /* sections */
 section{padding:90px 0}
